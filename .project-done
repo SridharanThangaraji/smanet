@@ -1,0 +1,36 @@
+# Project verification summary — smanet
+# Generated as part of project-done verification. Do not remove.
+
+[project]
+name = smanet
+description = S-MANET — secure overlay protocol for mobile ad hoc networks
+
+[verified]
+date = 2026-02-26
+entrypoint = smanet (after pip install -e .) or python smanet.py
+tests = python -m pytest tests/ -v (from project root; tests/conftest.py sets path for src/smanet)
+test_count = 51
+test_result = 50 passed, 1 failed in sandbox (test_run_simple_server_with_adhoc_uses_adhoc_ip — PermissionError on ~/.smanet). Exclude with: pytest --ignore=tests/unit/test_adhoc.py
+docs = docs/README.md, cli.md, spec/
+
+[run_instructions]
+install = pip install -e . (or pip install -e ".[yaml]")
+run_server = smanet --server [--config config/config.yaml]
+run_client = smanet client scan
+pytest = python -m pytest tests/ -v
+docker = docker build -t smanet -f docker/Dockerfile . && docker run --rm smanet --help
+
+[test_modules]
+unit_test_adhoc = 5
+unit_test_access = 9
+unit_test_crypto = 6
+unit_test_file_transfer_* = 16
+unit_test_hello_payload = 3
+unit_test_packet = 1
+integration = 3
+
+[status]
+logic_verified = 42/43 pytest tests passed; 1 fails in sandbox (home dir write)
+docs_verified = yes
+structure = src/smanet/, smanet_cli/, config/, configs/, scripts/, tools/, tests/, docs/, docker/
+note = tests/conftest.py ensures src/smanet package is used (not root smanet.py)

@@ -11,7 +11,7 @@ All application traffic between nodes is carried exclusively through the S-MANET
 This document specifies version 1 of the protocol, focused on:
 - Two-node communication
 - End-to-end security
-- TCP-based transport
+- Transport over TCP or UDP (same packet format)
 - File request and data transfer
 
 ---
@@ -43,33 +43,34 @@ The protocol does not attempt to hide traffic volume or timing patterns in versi
 
 ---
 
-## 4. Node Identity Model
+## 4. Node Identity Model (Single S-MANET)
 
-Each node possesses a cryptographic identity defined as follows:
+Each device has a **unique username** (human-readable name) and a cryptographic identity:
 
-- A public/private key pair is generated locally
-- The NodeID is derived as a cryptographic hash of the public key
-- NodeIDs are globally unique with overwhelming probability
+- **Username**: Unique per device; shown to other devices when they connect. Access control can be by username.
+- **Public/private key pair** generated locally; **NodeID** = hash(public key), globally unique.
+- **IP and MAC** are used behind the username (transport delivery, optional MAC in HELLO). They are not used as the primary identifier; the username (and NodeID) identify the peer.
 
-IP addresses are used solely for transport delivery and are not trusted as identifiers.
+HELLO carries: username + public key (+ optional 6-byte MAC). The server learns the peer’s name and address (IP from the socket, optional MAC from HELLO) and can display “alice (192.168.1.1) connected” and enforce rules by username.
 
 ---
 
 ## 5. Protocol Architecture
 
-The protocol is implemented as an overlay above TCP:
+The protocol is implemented as an overlay above TCP or UDP:
 
 Application
 ↓
 S-MANET Protocol
 ↓
-TCP Transport
+TCP or UDP Transport
 ↓
 IP
 ↓
 Wi-Fi (ad-hoc or mesh mode)
 
-TCP is treated as a reliable byte stream and provides no security guarantees.
+- **TCP**: Reliable byte stream; one packet = length-prefixed frame. No security from the transport.
+- **UDP**: One S-MANET packet per datagram (same length-prefixed format). Packet size should respect path MTU (e.g. ≤1472 bytes payload) to avoid fragmentation. No reliability or ordering guarantees from the transport; the protocol assumes one request/response per exchange or application-level handling of loss.
 
 ---
 

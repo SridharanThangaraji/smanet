@@ -1,0 +1,11 @@
+{
+  "share_root": "/var/smanet/share",
+  "rules": [
+    {
+      "node_id_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path_prefix": "/public",
+      "allow_read": true,
+      "allow_list": true
+    }
+  ]
+}

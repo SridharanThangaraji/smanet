@@ -1,0 +1,24 @@
+# S-MANET file server access policy (single S-MANET: unique username per device).
+# Access control by username; IP and MAC are used behind the scenes.
+# Copy to config/config.yaml and set share_root. Run server with --username NAME.
+share_root: /var/smanet/share
+
+rules:
+  # By username (recommended): each laptop/device has a unique name
+  - username: alice
+    path_prefix: /public
+    allow_read: true
+    allow_list: true
+  - username: bob
+    path_prefix: /public
+    allow_read: true
+    allow_list: true
+  - username: bob
+    path_prefix: /restricted
+    allow_read: true
+    allow_list: true
+  # Optional: by node_id_hex (64 hex chars) instead of or in addition to username
+  # - node_id_hex: "a1b2..."
+  #   path_prefix: /public
+  #   allow_read: true
+  #   allow_list: true

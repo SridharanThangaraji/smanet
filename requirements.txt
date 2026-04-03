@@ -1,0 +1,2 @@
+# S-MANET: strong crypto (Ed25519, X25519, ChaCha20-Poly1305)
+cryptography>=42.0.0

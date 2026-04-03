@@ -1,6 +1,6 @@
-from src.protocol.packet import Packet
-from src.protocol.messages import HELLO
-from src.crypto.identity import node_id_from_pubkey
+from smanet.protocol.packet import Packet
+from smanet.protocol.messages import HELLO
+from smanet.crypto.identity import node_id_from_pubkey
 
 def test_packet_roundtrip():
     src = node_id_from_pubkey(b"node-a")

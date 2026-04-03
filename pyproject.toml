@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smanet"
+version = "0.1.0"
+description = "S-MANET: secure overlay protocol for mobile ad hoc networks"
+readme = "docs/README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml"]
+
+[project.scripts]
+smanet = "smanet_cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["smanet*"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["error"]
+testpaths = ["tests"]
